@@ -1,0 +1,337 @@
+/*
+ * Every style of a Trama panel, in one file.
+ *
+ * The styles are the ones inherited from Filament (inherited/README.md). They
+ * are written against semantic classes (fi-...), so no source is scanned for
+ * utility classes.
+ */
+@import 'tailwindcss' source(none);
+
+@import '../../inherited/support/resources/css/index.css';
+
+@import '../../inherited/panels/resources/css/base.css' layer(base);
+
+@import '../../inherited/panels/resources/css/components/header.css' layer(components);
+@import '../../inherited/panels/resources/css/components/layout.css' layer(components);
+@import '../../inherited/panels/resources/css/components/logo.css' layer(components);
+@import '../../inherited/panels/resources/css/components/page.css' layer(components);
+@import '../../inherited/panels/resources/css/components/sidebar.css' layer(components);
+@import '../../inherited/panels/resources/css/components/theme-switcher.css' layer(components);
+@import '../../inherited/panels/resources/css/components/topbar.css' layer(components);
+@import '../../inherited/panels/resources/css/components/user-menu.css' layer(components);
+
+/* Form fields. A file enters here when its field is built. */
+@import '../../inherited/forms/resources/css/components/field.css' layer(components);
+@import '../../inherited/forms/resources/css/components/text-input.css' layer(components);
+@import '../../inherited/forms/resources/css/components/select.css' layer(components);
+
+/* The table. A file enters here when the part it styles is built. */
+@import '../../inherited/tables/resources/css/container.css' layer(components);
+@import '../../inherited/tables/resources/css/content.css' layer(components);
+@import '../../inherited/tables/resources/css/table.css' layer(components);
+@import '../../inherited/tables/resources/css/header-cell.css' layer(components);
+@import '../../inherited/tables/resources/css/row.css' layer(components);
+@import '../../inherited/tables/resources/css/cell.css' layer(components);
+@import '../../inherited/tables/resources/css/empty-state.css' layer(components);
+@import '../../inherited/tables/resources/css/columns/text.css' layer(components);
+
+@import '../../inherited/panels/resources/css/utilities.css' layer(utilities);
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --font-mono:
+        var(--font-family-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+        Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --font-sans:
+        var(--font-family), ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-serif:
+        var(--font-family-serif), ui-serif, Georgia, Cambria, 'Times New Roman',
+        Times, serif;
+}
+
+/*
+ * What Trama adds to the inherited styles: a typeface for titles
+ * (TramaTheme::headingFont).
+ */
+@layer components {
+    .fi-logo,
+    .fi-header-heading,
+    .fi-section-header-heading,
+    .fi-modal-heading,
+    .fi-empty-state-heading {
+        font-family:
+            var(--font-family-heading), var(--font-family), ui-sans-serif,
+            system-ui, sans-serif;
+    }
+}
+
+/* The gallery of components (a screen for whoever builds Trama or a panel). */
+@layer components {
+    .trama-gallery-content {
+        display: grid;
+        gap: calc(var(--spacing) * 8);
+        padding-block: calc(var(--spacing) * 8);
+    }
+
+    /* The states of the component on one side, what the server has on the other. */
+    .trama-gallery-columns {
+        display: grid;
+        align-items: start;
+        gap: calc(var(--spacing) * 6);
+    }
+
+    @media (min-width: 80rem) {
+        .trama-gallery-columns {
+            grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+        }
+
+        .trama-gallery-columns-single {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .trama-gallery-server {
+            position: sticky;
+            top: calc(var(--topbar-height, 4rem) + var(--spacing) * 8);
+        }
+    }
+
+    .trama-gallery-server {
+        min-width: 0;
+    }
+
+    .trama-gallery-cases {
+        display: grid;
+        gap: calc(var(--spacing) * 6);
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    }
+
+    .trama-gallery-cases-wide {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* A long line of code scrolls inside its block. It never widens the case. */
+    .trama-gallery-case,
+    .trama-gallery-case > * {
+        min-width: 0;
+    }
+
+    .trama-gallery-case {
+        display: grid;
+        align-content: start;
+        gap: calc(var(--spacing) * 4);
+        padding: calc(var(--spacing) * 6);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-xl);
+        background: white;
+    }
+
+    .trama-gallery-case-name {
+        font-size: var(--text-xs);
+        color: var(--gray-500);
+    }
+
+    .trama-gallery-code summary {
+        cursor: pointer;
+        font-size: var(--text-xs);
+        color: var(--gray-500);
+    }
+
+    .trama-gallery-code summary:hover {
+        color: var(--gray-950);
+    }
+
+    .trama-gallery-code pre,
+    .trama-gallery-values {
+        overflow-x: auto;
+        font-family: var(--font-family-mono), ui-monospace, monospace;
+        font-size: var(--text-xs);
+        line-height: 1.7;
+        color: var(--gray-700);
+    }
+
+    .trama-gallery-code pre {
+        margin-top: calc(var(--spacing) * 3);
+        padding: calc(var(--spacing) * 4);
+        border-radius: var(--radius-lg);
+        background: var(--gray-50);
+    }
+
+    .trama-gallery-values {
+        margin-bottom: calc(var(--spacing) * 4);
+    }
+
+    :where(.dark) .trama-gallery-case {
+        border-color: rgb(255 255 255 / 0.1);
+        background: var(--gray-900);
+    }
+
+    :where(.dark) .trama-gallery-code pre {
+        background: rgb(255 255 255 / 0.05);
+    }
+
+    :where(.dark) .trama-gallery-code pre,
+    :where(.dark) .trama-gallery-values {
+        color: var(--gray-300);
+    }
+
+    :where(.dark) .trama-gallery-code summary:hover {
+        color: white;
+    }
+}
+
+/* The welcome page of a panel that has no pages yet. */
+@layer components {
+    .trama-welcome {
+        display: grid;
+        justify-items: center;
+        gap: calc(var(--spacing) * 6);
+        padding-block: calc(var(--spacing) * 24) calc(var(--spacing) * 16);
+        text-align: center;
+    }
+
+    .trama-welcome-heading {
+        font-family: var(--font-family-heading), var(--font-family), sans-serif;
+        font-size: var(--text-4xl);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--gray-950);
+    }
+
+    .trama-welcome-text {
+        margin-top: calc(var(--spacing) * -2);
+        font-size: var(--text-lg);
+        color: var(--gray-600);
+    }
+
+    .trama-welcome-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: calc(var(--spacing) * 3);
+    }
+
+    .trama-welcome-facts {
+        display: grid;
+        gap: calc(var(--spacing) * 2);
+        margin-top: calc(var(--spacing) * 8);
+        padding-top: calc(var(--spacing) * 8);
+        border-top: 1px solid var(--gray-200);
+        font-size: var(--text-sm);
+        text-align: start;
+    }
+
+    .trama-welcome-facts > div {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        gap: calc(var(--spacing) * 4);
+    }
+
+    .trama-welcome-facts dt {
+        color: var(--gray-500);
+    }
+
+    .trama-welcome-facts dd {
+        overflow-wrap: anywhere;
+        color: var(--gray-600);
+    }
+
+    .trama-welcome-facts code {
+        font-family: var(--font-family-mono), ui-monospace, monospace;
+        font-size: var(--text-xs);
+        color: var(--gray-950);
+    }
+
+    .trama-welcome-note {
+        max-width: 32rem;
+        font-size: var(--text-xs);
+        color: var(--gray-500);
+    }
+
+    :where(.dark) .trama-welcome-heading,
+    :where(.dark) .trama-welcome-facts code {
+        color: white;
+    }
+
+    :where(.dark) .trama-welcome-text,
+    :where(.dark) .trama-welcome-facts dd {
+        color: var(--gray-400);
+    }
+
+    :where(.dark) .trama-welcome-facts {
+        border-top-color: rgb(255 255 255 / 0.1);
+    }
+}
+
+/*
+ * The sidebar of a panel has a surface of its own, the same as the top bar,
+ * so the navigation reads apart from the page. Filament leaves it transparent
+ * on a wide screen.
+ */
+@layer components {
+    @media (min-width: 64rem) {
+        .fi-main-sidebar {
+            border-inline-end: 1px solid var(--gray-200);
+            background: white;
+        }
+
+        :where(.dark) .fi-main-sidebar {
+            border-inline-end-color: rgb(255 255 255 / 0.1);
+            background: var(--gray-900);
+        }
+    }
+}
+
+/* Code shown in the gallery, coloured by kind of token. */
+@layer components {
+    .trama-code-variable {
+        color: var(--primary-700);
+    }
+
+    .trama-code-string {
+        color: var(--success-700);
+    }
+
+    .trama-code-method {
+        color: var(--gray-950);
+        font-weight: 600;
+    }
+
+    .trama-code-number,
+    .trama-code-keyword {
+        color: var(--warning-700);
+    }
+
+    .trama-code-name {
+        color: var(--info-700);
+    }
+
+    .trama-code-operator,
+    .trama-code-punctuation,
+    .trama-code-comment {
+        color: var(--gray-500);
+    }
+
+    :where(.dark) .trama-code-variable {
+        color: var(--primary-400);
+    }
+
+    :where(.dark) .trama-code-string {
+        color: var(--success-400);
+    }
+
+    :where(.dark) .trama-code-method {
+        color: white;
+    }
+
+    :where(.dark) .trama-code-number,
+    :where(.dark) .trama-code-keyword {
+        color: var(--warning-400);
+    }
+
+    :where(.dark) .trama-code-name {
+        color: var(--info-400);
+    }
+}
